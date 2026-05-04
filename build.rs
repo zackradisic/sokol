@@ -257,7 +257,8 @@ fn make_sokol() {
                 println!("cargo:rustc-link-arg=-sUSE_WEBGL2");
             },
             SokolBackend::Wgpu => {
-                println!("cargo:rustc-link-arg=-sUSE_WEBGPU");
+                build.flag("--use-port=emdawnwebgpu");
+                println!("cargo:rustc-link-arg=--use-port=emdawnwebgpu");
             },
             _ => {},
         },
